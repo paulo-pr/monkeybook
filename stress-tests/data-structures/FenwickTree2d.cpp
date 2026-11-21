@@ -27,6 +27,7 @@ int main() {
 				else {
 					sumto[i][j] = grid[i-1][j-1] + sumto[i-1][j] + sumto[i][j-1] - sumto[i-1][j-1];
 					assert(v == sumto[i][j]);
+					assert(ft.query(0, 0, i-1, j-1) == v);
 				}
 			}
 		}

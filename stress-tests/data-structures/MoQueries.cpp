@@ -36,9 +36,9 @@ vi mo(vector<pii> Q) {
 	for (int qi : s) {
 		pii q = Q[qi];
 		while (L > q.first) add(--L, 0);
-		while (R < q.second) add(R++, 1);
+		while (R <= q.second) add(R++, 1);
 		while (L < q.first) del(L++, 0);
-		while (R > q.second) del(--R, 1);
+		while (R > q.second + 1) del(--R, 1);
 		res[qi] = calc();
 	}
 	return res;
@@ -57,11 +57,7 @@ void test(int n, int q) {
 	vi res = mo(queries);
 	rep(i,0,q) {
 		int l = queries[i].first, r = queries[i].second;
-		if (l == r) {
-			assert(res[i] == -1);
-		} else {
-			assert(res[i] == l + (r - l) * 10);
-		}
+		assert(res[i] == l + (r + 1 - l) * 10);
 	}
 	// (This inequality holds for random queries; in general it's off by a small constant)
 	if (n > 100 && q > 100) {

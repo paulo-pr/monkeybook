@@ -4,7 +4,8 @@
  * License: CC0
  * Source: folklore/TopCoder
  * Description: Computes partial sums a[0] + a[1] + ... + a[pos - 1], and updates single elements a[i],
- * taking the difference between the old and new value.
+ * taking the difference between the old and new value. The two-argument query(a, b) returns
+ * the sum of the inclusive interval a[a] + a[a + 1] + ... + a[b].
  * Time: Both operations are $O(\log N)$.
  * Status: Stress-tested
  */
@@ -20,6 +21,9 @@ struct FT {
 		ll res = 0;
 		for (; pos > 0; pos &= pos - 1) res += s[pos-1];
 		return res;
+	}
+	ll query(int a, int b) { // sum of values in [a, b]
+		return query(b + 1) - query(a);
 	}
 	int lower_bound(ll sum) {// min pos st sum of [0, pos] >= sum
 		// Returns n if no sum is >= sum, or -1 if empty sum is.

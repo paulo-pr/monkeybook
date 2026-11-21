@@ -5,6 +5,7 @@
  * Source: folklore
  * Description: Computes sums a[i,j] for all i<I, j<J, and increases single elements a[i,j].
  *  Requires that the elements to be updated are known in advance (call fakeUpdate() before init()).
+ *  The four-argument query(x1, y1, x2, y2) sums the inclusive rectangle x1 <= i <= x2, y1 <= j <= y2.
  * Time: $O(\log^2 N)$. (Use persistent segment trees for $O(\log N)$.)
  * Status: stress-tested
  */
@@ -32,5 +33,9 @@ struct FT2 {
 		for (; x; x &= x - 1)
 			sum += ft[x-1].query(ind(x-1, y));
 		return sum;
+	}
+	ll query(int x1, int y1, int x2, int y2) { // inclusive rectangle
+		return query(x2 + 1, y2 + 1) - query(x1, y2 + 1)
+		     - query(x2 + 1, y1) + query(x1, y1);
 	}
 };

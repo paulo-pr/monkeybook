@@ -5,6 +5,7 @@
  * Source: https://github.com/hoke-t/tamu-kactl/blob/master/content/data-structures/MoQueries.h
  * Description: Answer interval or tree path queries by finding an approximate TSP through the queries,
  * and moving from one query to the next by adding/removing points at the ends.
+ * Interval queries are inclusive: a query $(l, r)$ covers $l, l + 1, \dots, r$.
  * If values are on tree edges, change \texttt{step} to add/remove the edge $(a, c)$ and remove the initial \texttt{add} call (but keep \texttt{in}).
  * Time: O(N \sqrt Q)
  * Status: stress-tested
@@ -24,9 +25,9 @@ vi mo(vector<pii> Q) {
 	for (int qi : s) {
 		pii q = Q[qi];
 		while (L > q.first) add(--L, 0);
-		while (R < q.second) add(R++, 1);
+		while (R <= q.second) add(R++, 1);
 		while (L < q.first) del(L++, 0);
-		while (R > q.second) del(--R, 1);
+		while (R > q.second + 1) del(--R, 1);
 		res[qi] = calc();
 	}
 	return res;

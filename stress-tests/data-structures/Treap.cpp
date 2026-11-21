@@ -52,17 +52,17 @@ int main() {
 		rep(i,0,10)
 			n = merge(n, &nodes[i]);
 
-		int i = ra() % 11, j = ra() % 11;
+		int i = ra() % 10, j = ra() % 10;
 		if (i > j) swap(i, j);
 		int k = ra() % 11;
-		if (i < k && k < j) continue;
+		if (i < k && k <= j) continue;
 
 		move(n, i, j, k);
 		// cerr << i << ' ' << j << ' ' << k << endl;
 
-		int nk = (k >= j ? k - (j - i) : k);
-		vi iv(exp.begin() + i, exp.begin() + j);
-		exp.erase(exp.begin() + i, exp.begin() + j);
+		int nk = (k <= i ? k : k - (j - i + 1));
+		vi iv(exp.begin() + i, exp.begin() + j + 1);
+		exp.erase(exp.begin() + i, exp.begin() + j + 1);
 		exp.insert(exp.begin() + nk, all(iv));
 
 		int ind = 0;
